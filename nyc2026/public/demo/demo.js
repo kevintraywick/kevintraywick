@@ -10,10 +10,10 @@ const PAGE = {
   show: {...SHOW, label:'Our show · Sat 7:30',
     about:'Our Broadway night: Saturday, December 12. The curtain goes up at 7:30 PM, and our seats are Orchestra H101–H105. Plan to be at the theatre by 7:00.'},
   trip: [
-    {k:'fri', d:'2026-12-11', name:'Friday',   date:'Dec 11', lines:['Leave Chicago 9:15 AM', 'Land at LaGuardia 12:25 PM', 'Hotel check-in 3:00 PM']},
+    {k:'fri', d:'2026-12-11', name:'Friday',   date:'Dec 11', lines:['Northwind flight 204', 'Leave Chicago 9:15 AM', 'Land at LaGuardia 12:25 PM', 'Hotel check-in 3:00 PM']},
     {k:'sat', d:'2026-12-12', name:'Saturday', date:'Dec 12', lines:['Free until the evening', 'Broadway show 7:30 PM']},
     {k:'sun', d:'2026-12-13', name:'Sunday',   date:'Dec 13', lines:['A free day']},
-    {k:'mon', d:'2026-12-14', name:'Monday',   date:'Dec 14', lines:['Hotel check-out by noon', 'Leave LaGuardia 2:40 PM', 'Land in Chicago 4:10 PM']},
+    {k:'mon', d:'2026-12-14', name:'Monday',   date:'Dec 14', lines:['Hotel check-out by noon', 'Northwind flight 219', 'Leave LaGuardia 2:40 PM', 'Land in Chicago 4:10 PM']},
   ],
 };
 
