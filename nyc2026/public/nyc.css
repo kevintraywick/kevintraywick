@@ -7,6 +7,7 @@
   --dot:#f26a1b;            /* the orange */
   --dot-deep:#a83c06;
   --eat:var(--dot);
+  --res:#7b3fc9;            /* a restaurant we have a reservation at */
   --see:#f6c20a;            /* places to see are yellow, restaurants orange */
   --radius:14px;
   --sans:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
@@ -62,6 +63,8 @@ body:not(.wide) .legend .only-wide{display:none}
 .dot{width:19px;height:19px;border-radius:50%;background:var(--dot);border:3px solid #fffdf8;box-shadow:0 1px 4px rgba(26,23,20,.55);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .dotwrap.eat .dot{background:var(--eat)}
 .dotwrap.see .dot{background:var(--see)}
+.dotwrap.res .dot{background:var(--res)}
+.dotwrap.res .star{color:var(--res)}
 /* restaurants on the 50 Best list: an orange star in place of the dot */
 .star{display:grid;place-items:center;color:var(--eat);transition:transform .2s var(--ease)}
 .star svg{width:31px;height:31px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(26,23,20,.6))}
@@ -94,6 +97,8 @@ body:not(.wide) .legend .only-wide{display:none}
 #card .best{display:flex;align-items:center;gap:9px;margin:10px 0 0;padding:8px 11px;border-radius:10px;background:#fdebdd;color:var(--dot-deep);font-size:15px;line-height:1.3}
 #card .best svg{width:22px;height:22px;flex:none;color:var(--eat)}
 #card .best b{display:block;color:var(--ink)}
+#card .best.res{background:#efe6fa}
+#card .best.res i{width:15px;height:15px;border-radius:50%;background:var(--res);border:2.5px solid #fffdf8;box-shadow:0 0 0 1px rgba(26,23,20,.25);flex:none}
 #card .walk .far{display:block;color:var(--dot-deep);font-weight:700;margin-top:2px}
 #card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:16px;text-decoration:none;background:transparent;color:var(--ink);transition:background .15s,color .15s}
@@ -119,6 +124,7 @@ body:not(.wide) .legend .only-wide{display:none}
 .legend .ld{width:15px;height:15px;border-radius:50%;background:var(--dot);border:2.5px solid #fffdf8;box-shadow:0 0 0 1px rgba(26,23,20,.25);flex:none}
 .legend .ld.eat{background:var(--eat)}
 .legend .ld.see{background:var(--see)}
+.legend .ld.res{background:var(--res)}
 .legend .lstar{width:20px;height:20px;margin:0 -2.5px;display:grid;place-items:center;color:var(--eat);flex:none}
 .legend .lstar svg{width:20px;height:20px;overflow:visible;filter:drop-shadow(0 0 1px rgba(26,23,20,.45))}
 .legend .ls{width:20px;height:20px;margin:0 -2.5px;border-radius:50%;background:var(--ink);color:#fffdf8;display:grid;place-items:center;flex:none}
@@ -161,6 +167,7 @@ body:not(.wide) .legend .only-wide{display:none}
 .rdot{width:13px;height:13px;border-radius:50%;background:var(--dot)}
 .rdot.eat{background:var(--eat)}
 .rdot.see{background:var(--see)}
+.rdot.res{background:var(--res)}
 .rdot.best{background:none;color:var(--eat);width:17px;height:17px;margin:-2px}
 .rdot.best svg{display:block;width:17px;height:17px}
 .rn b{display:block;font-size:17px;font-weight:700;line-height:1.25}

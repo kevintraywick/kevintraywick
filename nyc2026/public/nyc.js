@@ -147,6 +147,7 @@ function fillCard(it){
         <h2>${esc(it.name)}</h2>
         <p class="sub">${esc(it.sub || '')}</p>
         ${it.best ? `<p class="best">${STAR}<span><b>50 Best Restaurants 2026</b>${esc(it.best)}</span></p>` : ''}
+        ${it.reserved ? `<p class="best res"><i></i><span><b>We have a reservation here</b></span></p>` : ''}
         ${it.pick ? `<p class="best">${STAR}<span><b>${esc(it.pick)}</b>${esc(it.pickwhy || '')}</span></p>` : ''}
         <p class="about">${esc(it.about || '')}</p>
         ${it.kind === 'hotel' ? '' : `<p class="walk">${WALKER}<span>${walkText(it)}</span></p>`}
@@ -207,7 +208,7 @@ function renderList(){
   const el = $('#list'); if (!el) return;
   const rows = (items) => items.slice().sort((a, b) => WALK[a.id].min - WALK[b.id].min).map(it =>
     `<button type="button" class="row ${cur === it ? 'on' : ''}" data-id="${it.id}">
-       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}">${starred(it) ? STAR : ''}</span>
+       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}">${starred(it) ? STAR : ''}</span>
        <span class="rn"><b>${esc(it.name)}</b><i>${esc(it.sub || '')}</i></span>
        <span class="rw">${WALK[it.id].min}<small>min walk</small></span>
      </button>`).join('');
@@ -277,7 +278,7 @@ function addMarker(it){
   const fixed = it.kind === 'hotel' || it.kind === 'show';
   const icon = fixed
     ? L.divIcon({className:`fixedpin ${it.kind}`, html:`<span class="fp">${it.kind === 'hotel' ? STAR : TICKET}</span><span class="fl">${esc(it.label)}</span>`, iconSize:[36, 36], iconAnchor:[18, 18]})
-    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}`, html:starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
+    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}`, html:starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
   it.marker = L.marker([it.lat, it.lon], {icon, keyboard:true, zIndexOffset:fixed ? 1000 : 0, riseOnHover:true});
   if (!shown(it)) return;
   it.marker.addTo(map);
@@ -291,7 +292,7 @@ function dress(it){
   const el = it.marker.getElement();
   if (el && !el.dataset.done){
     el.dataset.done = 1;
-    el.setAttribute('aria-label', `${it.name} — ${KIND[it.kind]}${it.best ? ', on the 50 Best list' : ''}`);
+    el.setAttribute('aria-label', `${it.name} — ${KIND[it.kind]}${it.best ? ', on the 50 Best list' : ''}${it.reserved ? ', we have a reservation' : ''}`);
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) openCard(it, true); });
   }
 }
@@ -385,7 +386,6 @@ drawRoute = async function(it){
   paint(ends(lastGeom.g, it), lastGeom.solid);
 };
 
-const hint = $('#hint'); if (hint) hint.textContent = TOUCH ? 'Tap any dot or star to read about it' : 'Point at any dot or star to read about it';
 setTimeout(() => {
   map.invalidateSize(); showAll(); spread();
   // a link can point straight at one place: nyc2026…/#met

@@ -39,8 +39,8 @@ const PLACES = [
    about:'An indoor food hall and shops in an old cookie factory. Warm, casual, and good for lunch when nobody can agree on what to eat. It sits right at the south end of the High Line.'},
 ];
 const EATS = [
-  {id:'sugarfish', name:'Sugarfish', sub:'Sushi · 33 E 20th St, Flatiron', lat:40.7390, lon:-73.9889, url:'https://sugarfishsushi.com/', img:'img/sugarfish.webp',
-   about:'Relaxed sushi with set menus — the “Trust Me” is the one to order. It does not take reservations: you walk in and put your name down. The easiest meal on this list.'},
+  {id:'sugarfish', reserved:true, name:'Sugarfish', sub:'Sushi · 33 E 20th St, Flatiron', lat:40.7390, lon:-73.9889, url:'https://sugarfishsushi.com/food-menus/new-york-menus-nyb/', img:'img/sugarfish.webp',
+   about:'Relaxed sushi with set menus — the “Trust Me” is the one to order. The easiest meal on this list.'},
   {id:'perse', name:'Per Se', sub:'Thomas Keller · Columbus Circle · ★★★', lat:40.7687, lon:-73.9829, url:'https://www.thomaskeller.com/perseny', img:'img/perse.webp',
    about:'Thomas Keller’s tasting-menu restaurant, upstairs in the building at Columbus Circle, looking out over Central Park. A long, formal, dress-up evening. Reservations are essential.'},
   {id:'bernardin', best:'No. 13 in North America', name:'Le Bernardin', sub:'Seafood · 51st St · ★★★', lat:40.7615, lon:-73.9818, url:'https://www.le-bernardin.com/', img:'img/bernardin.webp',
@@ -105,6 +105,6 @@ EATS.forEach(p => p.kind = 'eat');
 const TRIP = [
   {k:'fri', d:'2026-12-04', name:'Friday',   date:'Dec 4', lines:['Leave Nashville 10:30 AM', 'Land at JFK 1:59 PM', 'Hotel check-in 3:00 PM']},
   {k:'sat', d:'2026-12-05', name:'Saturday', date:'Dec 5', lines:['Free until the evening', 'Broadway show 7:30 PM']},
-  {k:'sun', d:'2026-12-06', name:'Sunday',   date:'Dec 6', lines:['Free until the evening', 'Dinner with Clara 6:00–9:00 PM']},
+  {k:'sun', d:'2026-12-06', name:'Sunday',   date:'Dec 6', lines:['Free until the evening', 'Dinner with Clara 6–9 PM']},
   {k:'mon', d:'2026-12-07', name:'Monday',   date:'Dec 7', lines:['Hotel check-out by noon', 'Leave JFK 1:27 PM', 'Land in Nashville 3:19 PM']},
 ];

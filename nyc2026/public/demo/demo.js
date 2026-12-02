@@ -2,7 +2,7 @@
    with every personal detail made up — names, dates, flights, seats, ticket
    numbers, amounts and the mailing address. Loaded after ../places.js and
    before ../invoice.js and ../nyc.js, which read PAGE and INVOICE when they exist. */
-[...PLACES, ...EATS].forEach(p => { if (p.img) p.img = '../' + p.img; });
+[...PLACES, ...EATS].forEach(p => { if (p.img) p.img = '../' + p.img; delete p.reserved; });
 
 const PAGE = {
   hotel: {...HOTEL,

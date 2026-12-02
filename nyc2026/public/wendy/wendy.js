@@ -66,7 +66,7 @@ const W_EAT = [
 W_SEE.forEach(p => p.kind = 'see');
 W_EAT.forEach(p => p.kind = 'eat');
 // Manhattan, from the December trip map. Their photos live one folder up.
-const farAway = list => list.map(p => Object.assign({}, p, {far:true, img:p.img ? '../' + p.img : undefined}));
+const farAway = list => list.map(p => Object.assign({}, p, {far:true, reserved:false, img:p.img ? '../' + p.img : undefined}));
 const PAGE = {
   hotel:W_HOTEL, show:W_SHOW,
   places:[...W_SEE, ...farAway(PLACES)],
