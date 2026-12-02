@@ -105,6 +105,6 @@ EATS.forEach(p => p.kind = 'eat');
 const TRIP = [
   {k:'fri', d:'2026-12-04', name:'Friday',   date:'Dec 4', lines:['Leave Nashville 10:30 AM', 'Land at JFK 1:59 PM', 'Hotel check-in 3:00 PM']},
   {k:'sat', d:'2026-12-05', name:'Saturday', date:'Dec 5', lines:['Free until the evening', 'Broadway show 7:30 PM']},
-  {k:'sun', d:'2026-12-06', name:'Sunday',   date:'Dec 6', lines:['A free day']},
+  {k:'sun', d:'2026-12-06', name:'Sunday',   date:'Dec 6', lines:['Free until the evening', 'Dinner with Clara 6:00–9:00 PM']},
   {k:'mon', d:'2026-12-07', name:'Monday',   date:'Dec 7', lines:['Hotel check-out by noon', 'Leave JFK 1:27 PM', 'Land in Nashville 3:19 PM']},
 ];
