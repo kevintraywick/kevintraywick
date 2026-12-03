@@ -143,7 +143,7 @@ function fillCard(it){
     `<button class="x" type="button" aria-label="Close">×</button>`
     + (it.img ? `<img src="${esc(it.img)}" alt="" onerror="this.remove()">` : '')
     + `<div class="cbody">
-        <p class="kind k-${it.kind}">${KIND[it.kind]}</p>
+        <p class="kind k-${it.kind}">${esc(it.tag || KIND[it.kind])}</p>
         <h2>${esc(it.name)}</h2>
         <p class="sub">${esc(it.sub || '')}</p>
         ${it.best ? `<p class="best">${STAR}<span><b>50 Best Restaurants 2026</b>${esc(it.best)}</span></p>` : ''}
@@ -208,7 +208,7 @@ function renderList(){
   const el = $('#list'); if (!el) return;
   const rows = (items) => items.slice().sort((a, b) => WALK[a.id].min - WALK[b.id].min).map(it =>
     `<button type="button" class="row ${cur === it ? 'on' : ''}" data-id="${it.id}">
-       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}">${starred(it) ? STAR : ''}</span>
+       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}">${starred(it) ? STAR : ''}</span>
        <span class="rn"><b>${esc(it.name)}</b><i>${esc(it.sub || '')}</i></span>
        <span class="rw">${WALK[it.id].min}<small>min walk</small></span>
      </button>`).join('');
@@ -278,7 +278,7 @@ function addMarker(it){
   const fixed = it.kind === 'hotel' || it.kind === 'show';
   const icon = fixed
     ? L.divIcon({className:`fixedpin ${it.kind}`, html:`<span class="fp">${it.kind === 'hotel' ? STAR : TICKET}</span><span class="fl">${esc(it.label)}</span>`, iconSize:[36, 36], iconAnchor:[18, 18]})
-    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}`, html:starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
+    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}`, html:starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
   it.marker = L.marker([it.lat, it.lon], {icon, keyboard:true, zIndexOffset:fixed ? 1000 : 0, riseOnHover:true});
   if (!shown(it)) return;
   it.marker.addTo(map);
@@ -292,7 +292,7 @@ function dress(it){
   const el = it.marker.getElement();
   if (el && !el.dataset.done){
     el.dataset.done = 1;
-    el.setAttribute('aria-label', `${it.name} — ${KIND[it.kind]}${it.best ? ', on the 50 Best list' : ''}${it.reserved ? ', we have a reservation' : ''}`);
+    el.setAttribute('aria-label', `${it.name} — ${it.tag || KIND[it.kind]}${it.best ? ', on the 50 Best list' : ''}${it.reserved ? ', we have a reservation' : ''}`);
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) openCard(it, true); });
   }
 }

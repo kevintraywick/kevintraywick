@@ -39,6 +39,24 @@ const PLACES = [
    about:'The dot marks Washington Square Park and its arch. Around it are low brick streets, cafés and jazz clubs — a neighborhood for wandering with no plan.'},
   {id:'chelseamarket', name:'Chelsea Market', sub:'75 Ninth Ave · food hall under the High Line', lat:40.7424, lon:-74.0061, url:'https://www.chelseamarket.com/', img:'img/chelseamarket.webp',
    about:'An indoor food hall and shops in an old cookie factory. Warm, casual, and good for lunch when nobody can agree on what to eat. It sits right at the south end of the High Line.'},
+  /* Christmas windows: red-and-green dots */
+  {id:'saks', xmas:true, tag:'Christmas windows', name:'Saks Fifth Avenue', sub:'Holiday windows · Fifth Ave at 50th St', lat:40.7582, lon:-73.9772, url:'https://www.saksfifthavenue.com/',
+   about:'The department store right across Fifth Avenue from the Rockefeller tree. Its windows are decorated for Christmas along the whole front of the building, so you can see the tree and the windows in one stop. Best after dark.'},
+  {id:'bergdorf', xmas:true, tag:'Christmas windows', name:'Bergdorf Goodman', sub:'Holiday windows · Fifth Ave at 58th St', lat:40.7637, lon:-73.9740, url:'https://www.bergdorfgoodman.com/',
+   about:'Many people think these are the most beautiful Christmas windows in New York — each one is like a small stage set, made by hand. The store is across the street from the Plaza, and Saks and the tree are an easy walk down Fifth Avenue from here.'},
+  {id:'macys', xmas:true, tag:'Christmas windows', name:'Macy’s Herald Square', sub:'Holiday windows · Broadway at 34th St', lat:40.7508, lon:-73.9890, url:'https://www.macys.com/',
+   about:'The oldest Christmas windows in the city, along the Broadway side of the big store from Miracle on 34th Street. It is the closest of the three to our hotel — just a few blocks up Broadway.'},
+  /* bodegas: black dots, the corner shops nearest the hotel (from OpenStreetMap, Dec 2026) */
+  {id:'bodega1', bodega:true, tag:'Bodega', name:'America Gourmet Food', sub:'Deli & grocery · 831 Sixth Ave', lat:40.74664, lon:-73.99031,
+   about:'A corner deli and grocery one block west of the hotel, on Sixth Avenue. Good for water, snacks, coffee or a sandwich without sitting down anywhere.'},
+  {id:'bodega2', bodega:true, tag:'Bodega', name:'Fushimi Market', sub:'Japanese convenience shop · 838 Sixth Ave', lat:40.74678, lon:-73.98976,
+   about:'A small Japanese convenience shop on Sixth Avenue, the nearest one to the hotel. Drinks, snacks, rice balls and other things to grab and go.'},
+  {id:'bodega3', bodega:true, tag:'Bodega', name:'Bread & Butter', sub:'Deli · 303 Fifth Ave', lat:40.74656, lon:-73.98570,
+   about:'A deli on Fifth Avenue, two blocks east of the hotel. Sandwiches, hot food, drinks and snacks to take away.'},
+  {id:'bodega4', bodega:true, tag:'Bodega', name:'Garden Gourmet Deli & Grocery', sub:'Deli & grocery · 801 Sixth Ave', lat:40.74574, lon:-73.99097,
+   about:'A corner deli and grocery on Sixth Avenue at 27th Street. Water, snacks, coffee and sandwiches.'},
+  {id:'bodega5', bodega:true, tag:'Bodega', name:'Star Gourmet Deli & Grocery', sub:'Deli & grocery · 797 Sixth Ave', lat:40.74565, lon:-73.99104,
+   about:'A deli and grocery next door to Garden Gourmet on Sixth Avenue. If one is busy, try the other.'},
 ];
 const EATS = [
   {id:'sugarfish', reserved:true, name:'Sugarfish', sub:'Sushi · 33 E 20th St, Flatiron', lat:40.7390, lon:-73.9889, url:'https://sugarfishsushi.com/food-menus/new-york-menus-nyb/', img:'img/sugarfish.webp',

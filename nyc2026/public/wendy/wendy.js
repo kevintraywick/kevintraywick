@@ -69,7 +69,7 @@ W_EAT.forEach(p => p.kind = 'eat');
 const farAway = list => list.map(p => Object.assign({}, p, {far:true, reserved:false, img:p.img ? '../' + p.img : undefined}));
 const PAGE = {
   hotel:W_HOTEL, show:W_SHOW,
-  places:[...W_SEE, ...farAway(PLACES)],
+  places:[...W_SEE, ...farAway(PLACES.filter(p => !p.xmas && !p.bodega))],
   eats:[...W_EAT, ...farAway(EATS)],
   trip:[
     {k:'sat', d:'2026-11-21', name:'Saturday', date:'Nov 21', lines:['The afternoon to explore', 'Dinner out — three picks are marked']},

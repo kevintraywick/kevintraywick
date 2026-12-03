@@ -8,6 +8,8 @@
   --dot-deep:#a83c06;
   --eat:var(--dot);
   --res:#7b3fc9;            /* a restaurant we have a reservation at */
+  --xmas:linear-gradient(90deg,#1c8a3c 50%,#d3202a 50%);   /* Christmas windows: half green, half red */
+  --bodega:#1a1714;
   --see:#f6c20a;            /* places to see are yellow, restaurants orange */
   --radius:14px;
   --sans:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
@@ -64,6 +66,8 @@ body:not(.wide) .legend .only-wide{display:none}
 .dotwrap.eat .dot{background:var(--eat)}
 .dotwrap.see .dot{background:var(--see)}
 .dotwrap.res .dot{background:var(--res)}
+.dotwrap.xmas .dot{background:var(--xmas) border-box}
+.dotwrap.bodega .dot{background:var(--bodega)}
 .dotwrap.res .star{color:var(--res)}
 /* restaurants on the 50 Best list: an orange star in place of the dot */
 .star{display:grid;place-items:center;color:var(--eat);transition:transform .2s var(--ease)}
@@ -125,6 +129,8 @@ body:not(.wide) .legend .only-wide{display:none}
 .legend .ld.eat{background:var(--eat)}
 .legend .ld.see{background:var(--see)}
 .legend .ld.res{background:var(--res)}
+.legend .ld.xmas{background:var(--xmas) border-box}
+.legend .ld.bodega{background:var(--bodega)}
 .legend .lstar{width:20px;height:20px;margin:0 -2.5px;display:grid;place-items:center;color:var(--eat);flex:none}
 .legend .lstar svg{width:20px;height:20px;overflow:visible;filter:drop-shadow(0 0 1px rgba(26,23,20,.45))}
 .legend .ls{width:20px;height:20px;margin:0 -2.5px;border-radius:50%;background:var(--ink);color:#fffdf8;display:grid;place-items:center;flex:none}
@@ -168,6 +174,8 @@ body:not(.wide) .legend .only-wide{display:none}
 .rdot.eat{background:var(--eat)}
 .rdot.see{background:var(--see)}
 .rdot.res{background:var(--res)}
+.rdot.xmas{background:var(--xmas)}
+.rdot.bodega{background:var(--bodega)}
 .rdot.best{background:none;color:var(--eat);width:17px;height:17px;margin:-2px}
 .rdot.best svg{display:block;width:17px;height:17px}
 .rn b{display:block;font-size:17px;font-weight:700;line-height:1.25}
