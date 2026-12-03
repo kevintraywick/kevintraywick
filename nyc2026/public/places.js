@@ -23,6 +23,8 @@ const PLACES = [
    about:'Modern art in midtown: Van Gogh’s Starry Night, Monet’s Water Lilies, Warhol’s soup cans. The famous paintings are on the upper floors. Buy timed tickets ahead to skip the line.'},
   {id:'tree', name:'Rockefeller Tree', sub:'Rockefeller Center Christmas Tree', lat:40.7586, lon:-73.9783, url:'https://www.rockefellercenter.com/holidays/rockefeller-center-christmas-tree-lighting/', img:'img/tree.webp',
    about:'The big Christmas tree above the skating rink, lit every evening through the holidays. It is free and very crowded after dark — early morning or late evening is calmer.'},
+  {id:'plaza', name:'The Plaza', sub:'The Plaza Hotel · Fifth Ave at Central Park', lat:40.7645, lon:-73.9744, url:'https://www.theplazany.com/',
+   about:'The grand old hotel at the corner of Fifth Avenue and Central Park, open since 1907. It is the hotel from Home Alone 2 and the Eloise books. The front, with its fountain and flags, is the picture to take, and it is dressed up for Christmas. Afternoon tea in the Palm Court is the famous treat inside — it needs a booking.'},
   {id:'rock', name:'Top of the Rock', sub:'30 Rockefeller Plaza observation deck', lat:40.7589, lon:-73.9792, url:'https://www.topoftherocknyc.com/', img:'img/rock.webp',
    about:'The observation deck 70 floors up, with Central Park on one side and the Empire State Building on the other. Tickets are for a set time; just before sunset is the prized slot.'},
   {id:'highline', name:'The High Line', sub:'Elevated park · Chelsea to Hudson Yards', lat:40.7480, lon:-74.0048, url:'https://www.thehighline.org/', img:'img/highline.webp',
