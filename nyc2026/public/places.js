@@ -117,6 +117,8 @@ const EATS = [
    about:'Chef Kwame Onwuachi’s restaurant inside David Geffen Hall at Lincoln Center, cooking the Caribbean, African and Bronx food he grew up with. Lively and glamorous. Tables are released online and go fast.'},
   {id:'semma', best:'No. 41 in North America', name:'Semma', sub:'South Indian · 60 Greenwich Ave · ★', lat:40.7360, lon:-74.0005, url:'https://www.semma.nyc/', img:'img/semma.webp',
    about:'Home-style cooking from the south of India — big, bold and often spicy — in a small bright room in Greenwich Village. The crisp gunpowder dosa is the famous order. Reservations are essential.'},
+  {id:'carmines', name:'Carmine’s', sub:'Family-style Italian · 200 W 44th St, Times Square', lat:40.7575, lon:-73.9867, url:'https://www.carminesnyc.com/',
+   about:'A big, loud, old-fashioned Italian restaurant in the theatre district. Everything comes on huge platters meant for the whole table to share, so order less than you think. Very busy before and after shows — book ahead.'},
 ];
 PLACES.forEach(p => p.kind = 'see');
 EATS.forEach(p => p.kind = 'eat');
