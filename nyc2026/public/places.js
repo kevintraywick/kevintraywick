@@ -25,7 +25,7 @@ const PLACES = [
    about:'The big Christmas tree above the skating rink, lit every evening through the holidays. It is free and very crowded after dark — early morning or late evening is calmer.'},
   {id:'plaza', name:'The Plaza', sub:'The Plaza Hotel · Fifth Ave at Central Park', lat:40.7645, lon:-73.9744, url:'https://www.theplazany.com/',
    about:'The grand old hotel at the corner of Fifth Avenue and Central Park, open since 1907. It is the hotel from Home Alone 2 and the Eloise books. The front, with its fountain and flags, is the picture to take, and it is dressed up for Christmas. Afternoon tea in the Palm Court is the famous treat inside — it needs a booking.'},
-  {id:'apple', name:'Apple Fifth Avenue', sub:'The glass cube · Fifth Ave at 59th St', lat:40.7638, lon:-73.9730, url:'https://www.apple.com/retail/fifthavenue/',
+  {id:'apple', icon:'🍎', name:'Apple Fifth Avenue', sub:'The glass cube · Fifth Ave at 59th St', lat:40.7638, lon:-73.9730, url:'https://www.apple.com/retail/fifthavenue/',
    about:'The Apple store with the famous glass cube on the plaza, at the corner of Central Park and across the street from the Plaza Hotel. You go in through the cube and down a spiral glass staircase to the shop underneath. It is open all day and all night.'},
   {id:'rock', name:'Top of the Rock', sub:'30 Rockefeller Plaza observation deck', lat:40.7589, lon:-73.9792, url:'https://www.topoftherocknyc.com/', img:'img/rock.webp',
    about:'The observation deck 70 floors up, with Central Park on one side and the Empire State Building on the other. Tickets are for a set time; just before sunset is the prized slot.'},
@@ -103,6 +103,14 @@ const EATS = [
    about:'Chef Kwame Onwuachi’s restaurant inside David Geffen Hall at Lincoln Center, cooking the Caribbean, African and Bronx food he grew up with. Lively and glamorous. Tables are released online and go fast.'},
   {id:'carmines', name:'Carmine’s', sub:'Family-style Italian · 200 W 44th St, Times Square', lat:40.7575, lon:-73.9867, url:'https://www.carminesnyc.com/',
    about:'A big, loud, old-fashioned Italian restaurant in the theatre district. Everything comes on huge platters meant for the whole table to share, so order less than you think. Very busy before and after shows — book ahead.'},
+  {id:'joeallen', name:'Joe Allen', sub:'American · 326 W 46th St, by the theatres', lat:40.7601, lon:-73.9891, url:'https://joeallenrestaurant.com/',
+   about:'The classic Broadway restaurant, on Restaurant Row since 1965, where actors and theatre people eat after the curtain. Plain American food — burgers, salads, meatloaf — under a wall of posters from shows that flopped. A few minutes’ walk from most theatres. Book ahead on show nights.'},
+  {id:'glasshouse', name:'Glass House Tavern', sub:'American · 252 W 47th St, by the theatres', lat:40.7599, lon:-73.9866, url:'https://www.glasshousetavern.com/',
+   about:'A friendly two-floor American restaurant in the middle of the theatre district. They are used to people with a curtain to catch and will get you out in time. Book ahead on show nights.'},
+  {id:'labaia', name:'Osteria La Baia', sub:'Italian · 129 W 52nd St', lat:40.7616, lon:-73.9803, url:'https://www.labaianyc.com/',
+   about:'A large, polished Italian restaurant in midtown, a few blocks north of the theatres. Pasta, seafood and steaks in a dressy, lively room. Book ahead.'},
+  {id:'marseille', name:'Marseille', sub:'French brasserie · Ninth Ave at 44th St', lat:40.7598, lon:-73.9914, url:'https://www.marseillenyc.com/',
+   about:'A big, bustling French brasserie on Ninth Avenue, a block west of the theatres. Steak and fries, mussels, onion soup. A long-time favourite for dinner before a show, and they know how to get you out on time. Book ahead on show nights.'},
 ];
 PLACES.forEach(p => p.kind = 'see');
 EATS.forEach(p => p.kind = 'eat');

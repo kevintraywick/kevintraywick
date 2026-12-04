@@ -208,7 +208,7 @@ function renderList(){
   const el = $('#list'); if (!el) return;
   const rows = (items) => items.slice().sort((a, b) => WALK[a.id].min - WALK[b.id].min).map(it =>
     `<button type="button" class="row ${cur === it ? 'on' : ''}" data-id="${it.id}">
-       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}">${starred(it) ? STAR : ''}</span>
+       <span class="rdot ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}${it.icon ? ' pic' : ''}">${it.icon ? esc(it.icon) : starred(it) ? STAR : ''}</span>
        <span class="rn"><b>${esc(it.name)}</b><i>${esc(it.sub || '')}</i></span>
        <span class="rw">${WALK[it.id].min}<small>min walk</small></span>
      </button>`).join('');
@@ -278,7 +278,7 @@ function addMarker(it){
   const fixed = it.kind === 'hotel' || it.kind === 'show';
   const icon = fixed
     ? L.divIcon({className:`fixedpin ${it.kind}`, html:`<span class="fp">${it.kind === 'hotel' ? STAR : TICKET}</span><span class="fl">${esc(it.label)}</span>`, iconSize:[36, 36], iconAnchor:[18, 18]})
-    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}`, html:starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
+    : L.divIcon({className:`dotwrap ${it.kind}${starred(it) ? ' best' : ''}${it.reserved ? ' res' : ''}${it.xmas ? ' xmas' : ''}${it.bodega ? ' bodega' : ''}`, html:it.icon ? `<span class="star pic">${esc(it.icon)}</span>` : starred(it) ? `<span class="star">${STAR}</span>` : '<span class="dot"></span>', iconSize:[40, 40], iconAnchor:[20, 20]});
   it.marker = L.marker([it.lat, it.lon], {icon, keyboard:true, zIndexOffset:fixed ? 1000 : 0, riseOnHover:true});
   if (!shown(it)) return;
   it.marker.addTo(map);

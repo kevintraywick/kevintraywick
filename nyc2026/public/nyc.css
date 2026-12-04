@@ -73,6 +73,8 @@ body:not(.wide) .legend .only-wide{display:none}
 .star{display:grid;place-items:center;color:var(--eat);transition:transform .2s var(--ease)}
 .star svg{width:31px;height:31px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(26,23,20,.6))}
 .star svg path,.legend .lstar svg path{stroke:#fffdf8;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}
+/* a place with its own picture for a marker (the Apple store's apple) */
+.star.pic{font-size:25px;line-height:1;filter:drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 1px 2px rgba(26,23,20,.6))}
 .dotwrap:hover .star,.dotwrap.on .star,.dotwrap.pulse .star{transform:scale(1.4)}
 .dotwrap:hover .dot,.dotwrap.on .dot,.dotwrap.pulse .dot{transform:scale(1.5)}
 .dotwrap.on .dot,.dotwrap.pulse .dot{box-shadow:0 0 0 5px rgba(26,23,20,.22),0 1px 4px rgba(26,23,20,.55)}
@@ -178,6 +180,7 @@ body:not(.wide) .legend .only-wide{display:none}
 .rdot.bodega{background:var(--bodega)}
 .rdot.best{background:none;color:var(--eat);width:17px;height:17px;margin:-2px}
 .rdot.best svg{display:block;width:17px;height:17px}
+.rdot.pic{background:none;width:17px;height:17px;margin:-2px;font-size:15px;line-height:17px;text-align:center}
 .rn b{display:block;font-size:17px;font-weight:700;line-height:1.25}
 .rn i{display:block;font-style:normal;font-size:15px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rw{font:400 26px/1 var(--serif);text-align:right}
