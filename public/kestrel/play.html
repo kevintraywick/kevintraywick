@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Vane — Hunter Ranger 7</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#100E0C;--panel:#1E1917;--panel-2:#262019;--line:#332B25;--line-2:#453A31;
+--cream:#F4EBE1;--cream-dim:#C9BDB1;--muted:#9A8E84;--orange:#E8763A;--orange-soft:#F0A06B;
+--violet:#A98BE0;--violet-soft:#C4AEEC;--teal:#6FB3A8;--teal-soft:#9BCFC6;--green:#7FBF7A;--rose:#DB7186;
+--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+--display:"Space Grotesk","Inter",-apple-system,Helvetica,Arial,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 520px at 10% -14%,rgba(111,179,168,.12),transparent 62%),radial-gradient(760px 460px at 94% 2%,rgba(232,118,58,.10),transparent 62%);background-attachment:fixed}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+header{padding:36px 0 6px}
+.eyebrow{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.eyebrow span{color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,6.4vw,58px);line-height:1.02;letter-spacing:-.028em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--teal)}
+.subtitle{font-family:var(--mono);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-dim);margin:0}
+.flavor{color:var(--cream-dim);max-width:64ch;margin:18px 0 0;font-size:17px}
+nav.pages{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+nav.pages a{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--cream-dim);
+border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;background:var(--panel)}
+nav.pages a:hover{color:var(--cream);border-color:var(--muted)}
+nav.pages a.on{background:var(--teal);border-color:var(--teal);color:#0C1513}
+h2{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.02em;margin:44px 0 6px;padding-top:26px;border-top:1px solid var(--line)}
+h2 .num{font-family:var(--mono);font-size:13.5px;color:var(--orange);letter-spacing:.16em;display:block;margin-bottom:8px;font-weight:700}
+h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:26px 0 8px}
+p{margin:0 0 12px}.lead{color:var(--cream-dim);margin-bottom:20px;max-width:66ch}
+.dim{color:var(--cream-dim)}.small{font-size:15px}
+b,strong{color:var(--cream);font-weight:600}em{font-style:normal;color:var(--orange-soft);font-weight:600}
+ul,ol{margin:10px 0 16px;padding-left:22px}li{margin-bottom:8px}li::marker{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0 10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center}
+.stat .ab{font-family:var(--mono);font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stat .mod{font-family:var(--display);font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--orange-soft);margin:4px 0 2px}
+.stat .sc{font-family:var(--mono);font-size:13.5px;color:var(--cream-dim)}
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.vital{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.vital .k{font-family:var(--mono);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vital .v{font-family:var(--display);font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.vital .v.hl{color:var(--teal-soft)}
+.vital .v small{display:block;font-size:13.5px;font-family:var(--sans);color:var(--cream-dim);font-weight:400;letter-spacing:0;margin-top:2px}
+.dcbox{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:18px 0;padding:22px 26px;border-radius:14px;
+border:1px solid rgba(169,139,224,.55);background:linear-gradient(135deg,rgba(169,139,224,.16),transparent 65%),var(--panel)}
+.dcbox .big{font-family:var(--display);font-weight:700;font-size:76px;line-height:.9;letter-spacing:-.04em;color:var(--violet-soft)}
+.dcbox .k{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-soft);margin:0 0 6px}
+.dcbox p{margin:0 0 6px;color:var(--cream-dim)}.dcbox p.t{font-family:var(--display);font-size:21px;font-weight:700;color:var(--cream);letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+th{font-family:var(--mono);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 8px 0;font-weight:500;border-bottom:1px solid var(--line)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-family:var(--mono);font-size:15px;color:var(--orange-soft);font-weight:500;white-space:nowrap}td.nm{font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0}
+.card.key{border-color:rgba(111,179,168,.45);background:linear-gradient(180deg,rgba(111,179,168,.08),transparent)}
+.card.warn{border-color:rgba(232,118,58,.4);background:linear-gradient(180deg,rgba(232,118,58,.06),transparent)}
+.card h3{margin-top:0}.card p:last-child,.card ul:last-child{margin-bottom:0}
+.turn{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:18px 0}
+.turn dt{font-family:var(--mono);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-soft);padding:13px 0;border-top:1px solid var(--line);white-space:nowrap}
+.turn dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}.turn dd b{display:block;margin-bottom:2px}.turn dd span{color:var(--cream-dim)}
+.tag{display:inline-block;font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:5px;background:rgba(111,179,168,.16);color:var(--teal-soft)}
+.tag.o{background:rgba(232,118,58,.16);color:var(--orange-soft)}.tag.v{background:rgba(169,139,224,.18);color:var(--violet-soft)}.tag.g{background:rgba(154,142,132,.18);color:var(--cream-dim)}
+.math{font-family:var(--mono);font-size:14px;color:var(--cream-dim);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0;line-height:1.85;overflow-x:auto}
+.math b{color:var(--orange-soft);font-weight:700}
+/* trackers */
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0}
+.tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.tr .k{font-family:var(--mono);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pips{display:flex;flex-wrap:wrap;gap:8px}
+.pip{width:34px;height:34px;border-radius:50%;border:2px solid var(--teal);background:var(--teal);cursor:pointer;padding:0}
+.pip.used{background:transparent;border-color:var(--line-2)}
+.tr .note{font-size:14px;color:var(--cream-dim);margin-top:10px}
+.hp{display:flex;align-items:baseline;gap:10px}
+.hp input{width:96px;background:var(--ink);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;color:var(--cream);font-family:var(--display);font-size:28px;font-weight:700;text-align:center}
+.hp input:focus{outline:none;border-color:var(--teal)}.hp span{font-family:var(--display);font-size:20px;color:var(--cream-dim)}
+.btn{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:9px;cursor:pointer;border:1px solid var(--line-2);background:var(--panel);color:var(--cream-dim)}
+.btn:hover{color:var(--cream);border-color:var(--muted)}
+/* spells */
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.lg{border-radius:12px;padding:16px 18px;border:1px solid var(--line);background:var(--panel)}
+.lg p{margin:8px 0 0;color:var(--cream-dim);font-size:15.5px;line-height:1.5}
+.badge{display:inline-block;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:6px}
+.badge.save{background:var(--violet);color:#150F22}.badge.atk{background:var(--orange);color:#1A0E06}.badge.none{background:var(--line-2);color:var(--cream)}
+.spell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:14px 0}
+.spell.s-save{border-left:4px solid var(--violet)}.spell.s-none{border-left:4px solid var(--line-2)}
+.spell h3{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}
+.spell .roll{font-size:18px;font-weight:600;color:var(--cream);margin:10px 0 12px;line-height:1.45}
+.spell .meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.spell p{color:var(--cream-dim);margin:0 0 10px}.spell p.use{margin-bottom:0}.spell p.use b{color:var(--teal-soft)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(3,1fr)}.turn{grid-template-columns:1fr;gap:0}.turn dd{padding-top:0;border-top:none}.turn dt{padding-bottom:4px}
+.legend{grid-template-columns:1fr}.dcbox{grid-template-columns:1fr;gap:8px}.dcbox .big{font-size:64px}}
+/* lookup */
+.lookup{margin:26px 0 0;padding:20px 22px 22px;border-radius:14px;border:1px solid rgba(232,118,58,.5);background:linear-gradient(135deg,rgba(232,118,58,.10),transparent 60%),var(--panel)}
+.lookup label{display:block;font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:10px}
+.lookup input{width:100%;background:var(--ink);border:1px solid var(--line-2);border-radius:10px;padding:15px 16px;color:var(--cream);font-family:var(--display);font-size:22px;font-weight:500}
+.lookup input:focus{outline:none;border-color:var(--orange)}.lookup input::placeholder{color:var(--muted)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sugg:empty{display:none}
+.sugg button{font-family:var(--sans);font-size:16px;font-weight:600;color:var(--cream);background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:8px 15px;cursor:pointer}
+.sugg button:hover{border-color:var(--orange)}
+.sugg .nomatch{color:var(--cream-dim);font-size:16px}
+#found{margin-top:14px}#found:empty{display:none}
+.spell.s-attack{border-left:4px solid var(--orange)}.spell.s-both{border-left:4px solid var(--orange)}
+.spell .meta .tag{white-space:normal;overflow-wrap:anywhere}
+.spell .lvl{font-family:var(--mono);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:-4px 0 10px}
+.spell .body p{white-space:pre-wrap}
+.pdf{font-family:var(--mono);font-size:13.5px;color:var(--muted)}.pdf a{color:var(--cream-dim)}
+@media print{
+:root{--ink:#fff;--panel:#fff;--panel-2:#f4f1ec;--line:#d8d1c8;--line-2:#b9afa3;--cream:#1b1714;--cream-dim:#3f3832;--muted:#6a6158;
+--orange:#b8501a;--orange-soft:#a8480f;--violet:#6a4bb5;--violet-soft:#5a3da6;--teal:#2f7d70;--teal-soft:#256b5f;--green:#3d7f38;--rose:#a83a52}
+body{background:#fff;font-size:11.5pt}
+.wrap{max-width:none;padding:0}
+nav.pages,.btn,.lookup,.pdf{display:none}
+header{padding-top:0}
+h2{margin-top:26px;padding-top:16px;break-after:avoid;break-inside:avoid}h3{break-after:avoid}
+.card,.spell,.tr,.dcbox,.lg,tr,.vital,.stat{break-inside:avoid}
+.card.key,.card.warn,.dcbox,.scene{background:#fff}
+.pip{background:#fff;border-color:var(--line-2)}
+.hp input{border-color:var(--line-2);color:#fff}
+.badge.save{color:#fff}.badge.atk{color:#fff}.badge.none{background:#e6e0d8;color:#1b1714}
+nav.pages a.on{color:#fff}
+a{color:inherit;text-decoration:none}
+}
+</style></head><body><div class="wrap">
+<header>
+  <p class="eyebrow">Blackmoor <span>/</span> Character Dossier</p>
+  <h1>Kestrel <em>Vane</em></h1>
+  <p class="subtitle">Wood Elf &middot; Hunter Ranger 7 &middot; Criminal &middot; D&amp;D 2024</p>
+  <nav class="pages"><a href="./">Character sheet</a><a href="spells.html">Spells</a><a href="play.html" class="on">How to play</a></nav><p class="pdf" style="margin:14px 0 0">Printable: <a href="kestrel-vane-how-to-play.pdf">this page as a PDF</a></p>
+</header>
+
+<p class="flavor">Kestrel doesn't hold a line and doesn't hide at the back. The plan is always the same: get in faster than anyone expects, put three arrows into the thick of it, and be gone before the survivors turn around.</p>
+
+<h2><span class="num">01 &mdash; THE IDEA</span>Run in, shoot, get out</h2>
+<div class="card key">
+<h3>Why this works when it shouldn't</h3>
+<p>Normally an archer standing next to an enemy shoots with Disadvantage. <b>Sharpshooter removes that penalty</b>, so the middle of the fight is a legal place to shoot from. Three other pieces make the rest of the plan hold together:</p>
+<ul>
+<li><b>Getting in:</b> Speed 45, climbing at 45, Initiative +7. With Longstrider, 55.</li>
+<li><b>Shooting a lot:</b> two attacks, plus a third from Horde Breaker whenever two enemies stand within 5 feet of each other.</li>
+<li><b>Getting out:</b> opportunity attacks against me have Disadvantage, and every longbow hit slows its target by 10 feet.</li>
+</ul>
+</div>
+
+<h2><span class="num">02 &mdash; A TURN</span>The routine</h2>
+<h3>First turn</h3>
+<dl class="turn">
+<dt>Bonus Action</dt><dd><b>Hunter's Mark on the biggest threat.</b><span>Use a free cast. I now know its resistances and weaknesses.</span></dd>
+<dt>Move</dt><dd><b>Up to 45 feet, walls included.</b><span>Aim for a spot where two enemies stand together. Keep 10 to 15 feet of movement back for leaving.</span></dd>
+<dt>Action</dt><dd><b>Three longbow shots at +9.</b><span>Two at the marked target, and the Horde Breaker shot at its neighbour.</span></dd>
+<dt>Move</dt><dd><b>Step out with what's left.</b><span>Anything that swings at me as I go does so with Disadvantage.</span></dd>
+</dl>
+<div class="math">
+<b>If all three hit</b><br>
+Shot 1 &nbsp;marked target &nbsp;1d8+4 +1d6 &nbsp;= <b>12 avg</b><br>
+Shot 2 &nbsp;marked target &nbsp;1d8+4 +1d6 &nbsp;= <b>12 avg</b><br>
+Shot 3 &nbsp;its neighbour &nbsp;1d8+4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <b>8.5 avg</b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>about 32 a round</b>
+</div>
+<h3>Later turns</h3>
+<ul>
+<li><b>Bonus Action is free again.</b> After a hit on a clustered enemy, cast Hail of Thorns: 1d10 to it and everything within 5 feet, Dexterity save for half.</li>
+<li><b>When the marked creature drops,</b> move Hunter's Mark to a new target with a Bonus Action. It costs nothing.</li>
+<li><b>Leaving for good:</b> shoot the fastest pursuer with the longbow (Slow), or drop Spike Growth or Fog Cloud behind me. Either of those ends Hunter's Mark.</li>
+<li><b>Want accuracy over damage?</b> Switch to the shortbow. A Vex hit gives Advantage on my next shot at that target.</li>
+</ul>
+
+<h2><span class="num">03 &mdash; CHOICES</span>Dials I can turn</h2>
+<div class="tw"><table>
+<tr><th>Situation</th><th>Switch to</th><th>When</th></tr>
+<tr><td class="nm">One big enemy, no crowd</td><td>Colossus Slayer instead of Horde Breaker</td><td>After a Short or Long Rest. +1d8 once per turn against a wounded target.</td></tr>
+<tr><td class="nm">A monster with many attacks</td><td>Multiattack Defense instead of Escape the Horde</td><td>After a Short or Long Rest. Once it hits me, its other attacks that turn have Disadvantage.</td></tr>
+<tr><td class="nm">Sneaking in first</td><td>Pass without Trace, Stealth +20</td><td>Before the fight. Drop it for Hunter's Mark when arrows fly.</td></tr>
+</table></div>
+
+<h2><span class="num">04 &mdash; HONESTLY</span>Weak spots</h2>
+<div class="card warn"><ul>
+<li><b>No quick Disengage.</b> Rangers can't Disengage as a Bonus Action. Disadvantage on opportunity attacks is good, not immunity. Against a heavy hitter, don't end the turn adjacent.</li>
+<li><b>AC 16 and 60 hit points.</b> Fine for a skirmisher, poor for someone who stays. If I'm still in the middle when the enemy's turn starts, the plan has failed.</li>
+<li><b>One Concentration spell.</b> Hunter's Mark is about a fifth of my damage, and my Constitution save is only +2. Getting hit often means losing it.</li>
+<li><b>Wisdom save +2.</b> Fear, charm and hold effects are the reliable way to stop me. Fey Ancestry helps against Charmed only.</li>
+<li><b>Horde Breaker needs a horde.</b> Against a single enemy it does nothing; swap it on a rest.</li>
+</ul></div>
+
+<h2><span class="num">05 &mdash; AHEAD</span>Next level</h2>
+<p class="dim">Level 8 brings an Ability Score Improvement. Taking +2 Dexterity makes it 20: bow +10 to hit, +5 damage, AC 17, Initiative +8. The <b>Speedy</b> feat is the alternative if I want another 10 feet of Speed instead.</p>
+
+<footer><span>Blackmoor &middot; Kestrel Vane</span><span>D&amp;D 2024 rules</span></footer>
+</div></body></html>
