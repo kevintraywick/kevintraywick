@@ -19,9 +19,10 @@ const PAGE = {
 
 const INVOICE = {
   fare: 380.00, seat: 30.00, showTotal: 540.00,
+  stay: {name:'Virgin Hotels New York', ref:'Dec 11–14 · 3 nights', share: 640.00},
   crew: [
     {name:'Ava',  tkt:'0000000000001', emd:'0000000000101', paid:true},   // shows a receipt
-    {name:'Ben',  tkt:'0000000000002', emd:'0000000000102'},              // shows an unpaid invoice
+    {name:'Ben',  tkt:'0000000000002', emd:'0000000000102', settled:true}, // flight and show paid, hotel share still owed
     {name:'Cleo', tkt:'0000000000003', emd:'0000000000103', fronted:true},
   ],
   airline: 'Northwind Air',
